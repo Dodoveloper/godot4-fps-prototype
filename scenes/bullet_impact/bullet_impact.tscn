@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://c1yreg1av753n"]
+[gd_scene format=3 uid="uid://c1yreg1av753n"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f06xa"]
 albedo_color = Color(0.156863, 0.156863, 0.156863, 1)
@@ -29,7 +29,7 @@ scale_curve = SubResource("CurveTexture_c066i")
 radius = 0.03
 height = 0.06
 
-[node name="BulletImpact" type="GPUParticles3D"]
+[node name="BulletImpact" type="GPUParticles3D" unique_id=1565314774]
 material_override = SubResource("StandardMaterial3D_f06xa")
 cast_shadow = 0
 emitting = false

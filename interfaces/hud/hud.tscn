@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://g0wap7e024se"]
+[gd_scene format=3 uid="uid://g0wap7e024se"]
 
-[ext_resource type="Script" path="res://interfaces/hud/hud.gd" id="1_rno08"]
+[ext_resource type="Script" uid="uid://fhsbdpxtsk1k" path="res://interfaces/hud/hud.gd" id="1_rno08"]
 
-[node name="HUD" type="Control"]
+[node name="HUD" type="Control" unique_id=300893134]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,7 +12,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_rno08")
 
-[node name="Crosshair" type="TextureRect" parent="."]
+[node name="Crosshair" type="TextureRect" parent="." unique_id=488779603]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -27,7 +27,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="TextureRect" type="ColorRect" parent="Crosshair"]
+[node name="TextureRect" type="ColorRect" parent="Crosshair" unique_id=1459642167]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -43,7 +43,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.113725, 0.678431, 0.305882, 1)
 
-[node name="TextureRect2" type="ColorRect" parent="Crosshair"]
+[node name="TextureRect2" type="ColorRect" parent="Crosshair" unique_id=1625899931]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -59,7 +59,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.113725, 0.678431, 0.305882, 1)
 
-[node name="FpsLabel" type="Label" parent="."]
+[node name="FpsLabel" type="Label" parent="." unique_id=537598851]
 layout_mode = 1
 offset_left = 8.0
 offset_top = 8.0
@@ -68,7 +68,7 @@ offset_bottom = 34.0
 theme_override_font_sizes/font_size = 32
 text = "FPS: 60"
 
-[node name="PlayerStateLabel" type="Label" parent="."]
+[node name="PlayerStateLabel" type="Label" parent="." unique_id=183174166]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -80,7 +80,7 @@ text = "Idle"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="WeaponStateLabel" type="Label" parent="."]
+[node name="WeaponStateLabel" type="Label" parent="." unique_id=1252426366]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -93,7 +93,7 @@ text = "Idle"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="HeatLabel" type="Label" parent="."]
+[node name="HeatLabel" type="Label" parent="." unique_id=846505872]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
@@ -108,7 +108,7 @@ grow_vertical = 2
 theme_override_font_sizes/font_size = 48
 text = "0"
 
-[node name="AmmoLabel" type="Label" parent="."]
+[node name="AmmoLabel" type="Label" parent="." unique_id=275478813]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0

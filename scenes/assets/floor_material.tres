@@ -1,4 +1,4 @@
-[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://dqyggwkbhvu1l"]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dqyggwkbhvu1l"]
 
 [ext_resource type="Texture2D" uid="uid://dw5mk6qrfjn7b" path="res://addons/kenney_prototype_textures/dark/texture_09.png" id="1_6je6n"]
 

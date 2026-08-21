@@ -1,15 +1,15 @@
-[gd_scene load_steps=20 format=3 uid="uid://dkr12d528ypo0"]
+[gd_scene format=3 uid="uid://dkr12d528ypo0"]
 
-[ext_resource type="Script" path="res://entities/player/player.gd" id="1_sbhg4"]
-[ext_resource type="Script" path="res://entities/player/player_fsm.gd" id="2_mmcdy"]
+[ext_resource type="Script" uid="uid://dj06j1u3hrgq5" path="res://entities/player/player.gd" id="1_sbhg4"]
+[ext_resource type="Script" uid="uid://cs0mlsu3vihpd" path="res://entities/player/player_fsm.gd" id="2_mmcdy"]
 [ext_resource type="PackedScene" uid="uid://g0wap7e024se" path="res://interfaces/hud/hud.tscn" id="2_wmwnf"]
-[ext_resource type="Script" path="res://entities/player/states/idle.gd" id="3_sdfdx"]
+[ext_resource type="Script" uid="uid://dp0tj63o3vtye" path="res://entities/player/states/idle.gd" id="3_sdfdx"]
 [ext_resource type="PackedScene" uid="uid://hfrop8mvtgwq" path="res://entities/weapon/weapon.tscn" id="3_yiye0"]
-[ext_resource type="Script" path="res://entities/player/states/walk.gd" id="4_wg1ks"]
-[ext_resource type="Script" path="res://entities/player/states/sprint.gd" id="5_4taip"]
-[ext_resource type="Script" path="res://entities/player/states/jump.gd" id="5_rtd2e"]
-[ext_resource type="Script" path="res://entities/player/states/crouch.gd" id="7_po5wv"]
-[ext_resource type="Script" path="res://entities/player/camera3d.gd" id="8_r6wnb"]
+[ext_resource type="Script" uid="uid://bljxapobpc2ce" path="res://entities/player/states/walk.gd" id="4_wg1ks"]
+[ext_resource type="Script" uid="uid://ciie3s4sii4al" path="res://entities/player/states/sprint.gd" id="5_4taip"]
+[ext_resource type="Script" uid="uid://bu2asrbsa8j60" path="res://entities/player/states/jump.gd" id="5_rtd2e"]
+[ext_resource type="Script" uid="uid://dtmyr8dgd704u" path="res://entities/player/states/crouch.gd" id="7_po5wv"]
+[ext_resource type="Script" uid="uid://xsywcgpc4swt" path="res://entities/player/camera3d.gd" id="8_r6wnb"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_i3sya"]
 height = 3.0
@@ -100,7 +100,7 @@ tracks/5/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_7pyrr"]
 _data = {
-"RESET": SubResource("Animation_t7flm")
+&"RESET": SubResource("Animation_t7flm")
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ltetk"]
@@ -158,50 +158,50 @@ tracks/3/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ri71f"]
 _data = {
-"crouch": SubResource("Animation_evt8v")
+&"crouch": SubResource("Animation_evt8v")
 }
 
-[node name="Player" type="CharacterBody3D"]
+[node name="Player" type="CharacterBody3D" unique_id=1454417854]
 collision_layer = 2
 collision_mask = 5
 script = ExtResource("1_sbhg4")
 mouse_sentitivity = 0.2
 
-[node name="StateMachine" type="Node" parent="."]
+[node name="StateMachine" type="Node" parent="." unique_id=1240704209]
 script = ExtResource("2_mmcdy")
 start_state_path = NodePath("Idle")
 
-[node name="Idle" type="Node" parent="StateMachine"]
+[node name="Idle" type="Node" parent="StateMachine" unique_id=170676633]
 script = ExtResource("3_sdfdx")
 
-[node name="Walk" type="Node" parent="StateMachine"]
+[node name="Walk" type="Node" parent="StateMachine" unique_id=1772038368]
 script = ExtResource("4_wg1ks")
 default_speed = 8
 
-[node name="Jump" type="Node" parent="StateMachine"]
+[node name="Jump" type="Node" parent="StateMachine" unique_id=157488758]
 script = ExtResource("5_rtd2e")
 jump_power = 9.0
 
-[node name="Sprint" type="Node" parent="StateMachine"]
+[node name="Sprint" type="Node" parent="StateMachine" unique_id=927231629]
 script = ExtResource("5_4taip")
 
-[node name="Duration" type="Timer" parent="StateMachine/Sprint"]
+[node name="Duration" type="Timer" parent="StateMachine/Sprint" unique_id=1317866361]
 wait_time = 3.0
 one_shot = true
 
-[node name="Crouch" type="Node" parent="StateMachine"]
+[node name="Crouch" type="Node" parent="StateMachine" unique_id=152897754]
 script = ExtResource("7_po5wv")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2007321170]
 mesh = SubResource("CapsuleMesh_i3sya")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1585770786]
 shape = SubResource("CapsuleShape3D_bp4pk")
 
-[node name="Head" type="Node3D" parent="."]
+[node name="Head" type="Node3D" parent="." unique_id=568010848]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
-[node name="Camera3D" type="Camera3D" parent="Head"]
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=252508518]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.4)
 current = true
 script = ExtResource("8_r6wnb")
@@ -209,30 +209,28 @@ max_y = 2.5
 max_z = 2.5
 noise = SubResource("FastNoiseLite_3aafk")
 
-[node name="HUD" parent="Head/Camera3D" instance=ExtResource("2_wmwnf")]
+[node name="HUD" parent="Head/Camera3D" unique_id=583351442 instance=ExtResource("2_wmwnf")]
 
-[node name="Weapon" parent="Head/Camera3D" instance=ExtResource("3_yiye0")]
+[node name="Weapon" parent="Head/Camera3D" unique_id=889181135 instance=ExtResource("3_yiye0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, -0.22, -0.375)
 camera_path = NodePath("..")
 max_x_recoil_rotation = 6.5
 
-[node name="Pivot" type="Node3D" parent="."]
+[node name="Pivot" type="Node3D" parent="." unique_id=1770790967]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.45, 0)
 
-[node name="Feet" type="StaticBody3D" parent="Pivot"]
+[node name="Feet" type="StaticBody3D" parent="Pivot" unique_id=910992469]
 collision_layer = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Pivot/Feet"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pivot/Feet" unique_id=1116497248]
 shape = SubResource("CylinderShape3D_0pspf")
 
-[node name="Timer" type="Timer" parent="."]
+[node name="Timer" type="Timer" parent="." unique_id=849593543]
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-"": SubResource("AnimationLibrary_7pyrr"),
-"camera": SubResource("AnimationLibrary_ltetk"),
-"player": SubResource("AnimationLibrary_ri71f")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1638698415]
+libraries/ = SubResource("AnimationLibrary_7pyrr")
+libraries/camera = SubResource("AnimationLibrary_ltetk")
+libraries/player = SubResource("AnimationLibrary_ri71f")
 
 [connection signal="state_changed" from="StateMachine" to="." method="_on_state_machine_state_changed"]
 [connection signal="exited" from="StateMachine/Sprint" to="StateMachine" method="_on_sprint_exited"]
