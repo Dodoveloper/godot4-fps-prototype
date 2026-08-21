@@ -20,16 +20,19 @@ uniform vec3 uv1_offset = vec3(0.0f);
 void vertex() {
 	UV = UV * uv1_scale.xy + uv1_offset.xy;
 	
-	/* begin shader magic*/
+	/* begin shader magic for viewmodel FOV override */
 	float onetanfov = 1.0f / tan(0.5f * (viewmodel_fov * PI / 180.0f));
 	float aspect = VIEWPORT_SIZE.x / VIEWPORT_SIZE.y;
-	// modify projection matrix
+	// modify projection matrix to override the camera's FOV for this viewmodel
 	PROJECTION_MATRIX[1][1] = -onetanfov;
 	PROJECTION_MATRIX[0][0] = onetanfov / aspect;
-	// draws the viewmodel over everything (disable if you want dof near on viewmodel)
-	POSITION = PROJECTION_MATRIX * MODELVIEW_MATRIX * vec4(VERTEX.xyz, 1.0);
-	POSITION.z = mix(POSITION.z, 0, 0.999);
-	/* end shader magic */
+	/* end FOV override */
+	
+	// Use the built-in Z_CLIP_SCALE to pull the viewmodel close to the camera,
+	// avoiding clipping into walls while maintaining correct lighting and shadows.
+	// This is the reverse-Z aware, forward-compatible replacement for manual
+	// POSITION.z manipulation and works across all Godot 4.5+ renderers.
+	Z_CLIP_SCALE = 0.05;
 }
 
 void fragment() {

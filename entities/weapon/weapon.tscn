@@ -511,6 +511,7 @@ bones/3/rotation = Quaternion(-1.09425e-06, 1.33993e-07, 1, -0.000868992)
 bones/3/scale = Vector3(1, 1, 1)
 
 [node name="Mesh" type="MeshInstance3D" parent="Model/RootNode/Armature/Skeleton3D" unique_id=1013695398]
+transform = Transform3D(1, -2.2737368e-13, 0, 2.2737368e-13, 1, 7.106989e-15, 5.421011e-20, -7.103865e-15, 1, 0, 0, 0)
 mesh = SubResource("ArrayMesh_n0igb")
 skin = SubResource("Skin_vu4sr")
 skeleton = NodePath("..")
